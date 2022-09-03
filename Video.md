@@ -1,0 +1,53 @@
+The Pocket is very particular about how you provide video information. As such, this is likely to be your first stumbling block.
+
+## Important Checks
+
+* `vsync` and `hsync` _must_ take exactly one cycle
+* `hsync` must come at least 3 cycles after `vsync`
+* `video_de` should be high only for the pixels you have specified in `video.json` (unless you're using `video_skip` as well). Any extra pixels may produce garbled video (though not always)
+
+![APF video waveform](https://images.analogue.co/01_timing_example.3829ad56fde1d909c65d5bfc4e830bcf.png?auto=format&w=1200&q=100&s=71fce9326262e08d1c90f952027294aa)
+
+## Signal Generation
+
+Visit https://tomverbeure.github.io/video_timings_calculator and enter your desired horizontal and vertical pixel counts. These numbers should help you determine what clock speed you want to use.
+
+The APF scaler requires two clocks, your main video clock, and an additional clock of the same frequency but 90 degrees out of phase with the main clock (most likely you will not use this clock yourself).
+However you determine your pixel clock, make sure:
+
+* the resulting time for each frame is between 47 and 61hz
+* your image size is between 16x16 and 800x720 pixels
+
+Note that smaller resolutions (in my case 128x64) may produce some unusual scaling results that drop pixels to provide a nice scaling. If this is not desirable, try integer scaling the video yourself and positioning it on the screen (see my [Arduboy port](https://github.com/agg23/analogue-arduboy/blob/master/src/fpga/core/rtl/video.sv)).
+
+### Blanking
+
+APF does not require accurate blanking times, and in fact should be able to consume pixels immediately after `hsync` goes low. However, CRT (and therefore standard video signal) blanking works as follows:
+
+![Visual description of porch and blanking](images/videoporch.gif)
+
+Image from [Stack Exchange](https://electronics.stackexchange.com/questions/201011/what-is-front-porch-and-back-porch-of-a-video-signal-in-crt-display)
+
+* `vblank` period
+  * Front porch - We've stopped drawing lines, about to move to the top of the screen
+  * `vsync` - We're about to start drawing this frame
+  * Back porch - Period the electron beam is moving back to the top of the screen. Additionally, the electron beam may begin to draw lines, but these are likely to be black (or garbage) and off of the top of the screen
+  * Frame content: `hblank` to follow
+* `hblank` period
+  * Front porch - We've stopped drawing this scanline, and we're about to move to the next one
+  * `hsync` - We're about to start drawing this scanline
+  * Back porch - Period the electron beam is moving back to the left of the screen after drawing a scanline
+  * Scanline begins: `hblank` to follow
+  * After all scanlines, we once again enter `vblank`
+
+![Layout of drawing](images/drawingperiods.png)
+
+Image from _Designing Video Game Hardware in Verilog_ by Hugg
+
+[See also](https://electronics.stackexchange.com/questions/201011/what-is-front-porch-and-back-porch-of-a-video-signal-in-crt-display)
+
+## MiSTer Porting
+
+MiSTer uses a configuration string to set up the core and handle custom configuration options that may be displayed to the user. This very confusing configuration is exposed to the core through the `status` register, which is referenced often.
+
+[MiSTer Config/Status Documentation](https://mister-devel.github.io/MkDocs_MiSTer/developer/conf_str/)
