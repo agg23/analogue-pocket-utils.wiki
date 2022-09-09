@@ -1,5 +1,7 @@
 The Pocket is very particular about how you provide video information. As such, this is likely to be your first stumbling block.
 
+* [APF Video Docs](https://www.analogue.co/developer/docs/bus-communication#video)
+
 ## Important Checks
 
 * `vsync` and `hsync` _must_ take exactly one cycle
@@ -22,7 +24,7 @@ Note that smaller resolutions (in my case 128x64) may produce some unusual scali
 
 ### Blanking
 
-APF does not require accurate blanking times, and in fact should be able to consume pixels immediately after `hsync` goes low. However, CRT (and therefore standard video signal) blanking works as follows:
+APF does not require accurate blanking times, and in fact should be able to consume pixels immediately after `hsync` goes low. However, for clarity of how video works in general, CRT (and therefore standard video signal) blanking works as follows:
 
 ![Visual description of porch and blanking](images/videoporch.gif)
 
@@ -51,3 +53,14 @@ Image from _Designing Video Game Hardware in Verilog_ by Hugg
 MiSTer uses a configuration string to set up the core and handle custom configuration options that may be displayed to the user. This very confusing configuration is exposed to the core through the `status` register, which is referenced often.
 
 [MiSTer Config/Status Documentation](https://mister-devel.github.io/MkDocs_MiSTer/developer/conf_str/)
+
+## Troubleshooting
+
+Make sure you have first verified that you followed [Important Checks](#important-checks) above.
+
+* You do _not_ need accurate porch alignment. Once the requirements of `vsync` and `hsync` are met, you can throw pixels up whenever
+  * This doesn't mean you won't get "glitchy" video (pixels don't fit on the screen, pixels overrun the screen and cause the columns to be messed up, no video at all), but you will get a green Sync indicator with Statistics turned on in Tools
+* You do _not_ need accurate `video.json`. As above, this will just mean misaligned pixels
+* If you have the appropriate hardware, inspect the sync signals coming out of the core with [SignalTap](Quartus#SignalTap)
+  * Some older arcade cores actually have `vsync` come in the middle of an `hsync` signal. As of writing (firmware 1.1-beta-3) this can hard crash the scaler, to the point that _no core will produce video_. If you suspect this occurs, you must fully restart your Pocket before video will work again
+
