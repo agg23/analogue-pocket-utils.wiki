@@ -13,13 +13,32 @@ wizard.lst file in the specified library path(s).Wizard launch aborted
 
 To fix this, you can edit the `wizard.lst` to include the version of Quartus you are using. For me, this file is at `C:\intelFPGA_lite\21.1\ip\altera\altera_pll\pll_wizard.lst`.
 
+### Verilog Failures
+
+By default Quartus will allow several questionable practices with only a warning when building Verilog or SystemVerilog files. It will let through variable names (nets) that have not been defined, even though this almost definitely is a bug you want to be told about.
+
+The Pro version of Quartus has the ability to convert these warnings into errors ([see here](https://www.intel.com/content/www/us/en/docs/programmable/683463/22-2/promoting-critical-warnings-to-errors.html)) but it seems this functionality is not available for the free version.
+
+TODO: See if there is any solution to this besides external linting
+
 ## SignalTap
 
 SignalTap is the on device debugging tool provided as a part of Quartus. Using an Intel-approved USB blaster ([you can buy one from DigiKey](https://www.digikey.com/en/products/detail/terasic-inc/P0302/2003484)), you can inspect the value of nets at certain times in operation, triggered from a configurable state change.
 
+### Basic Learning
+
 [![A crash course in SignalTap](https://img.youtube.com/vi/n_UREw0qHso/0.jpg)](https://www.youtube.com/watch?v=n_UREw0qHso)
 
 [Learn more about SignalTap](https://www.youtube.com/watch?v=n_UREw0qHso)
+
+### Useful Tips
+
+* You can create multiple "instances" of the SignalTap debugger component. This lets you save multiple sets of nets to switch between as your debugging requirements change
+![](images/signaltap-instances.png)
+* Changing which nets you trigger on (but not whether you AND or OR the triggers) can be done without recompiling, saving you minutes (or hours). There is a lock mode setting at the top of the trigger selection. This doesn't prevent _all_ changes that requires compilation, but it does prevent some
+* The Pocket has two settings under `Tools/Developer` that are helpful when debugging using SignalTap
+  * `Pause Core Boot` - Halts the core boot process until you press a button. This allows you to set up SignalTap to trigger on something early in the boot cycle
+  * `Pause Data Load` - Halts the loading of data slots until you press a button. Same as above
 
 ## TimeQuest Timing Analysis
 
