@@ -25,6 +25,13 @@ TODO: See if there is any solution to this besides external linting
 
 SignalTap is the on device debugging tool provided as a part of Quartus. Using an Intel-approved USB blaster ([you can buy one from DigiKey](https://www.digikey.com/en/products/detail/terasic-inc/P0302/2003484)), you can inspect the value of nets at certain times in operation, triggered from a configurable state change.
 
+### Driver Installation
+
+The Terasic/Altera USB Blaster recommended requires driver installation
+* [Manual](http://www.terasic.com.tw/wiki/Terasic_USB_Blaster_revB_Manual)
+* [Windows](http://www.terasic.com.tw/wiki/Altera_USB_Blaster_Driver_Installation_Instructions)
+* [Linux](https://www.rocketboards.org/foswiki/Documentation/UsingUSBBlasterUnderLinux)
+
 ### Basic Learning
 
 [![A crash course in SignalTap](https://img.youtube.com/vi/n_UREw0qHso/0.jpg)](https://www.youtube.com/watch?v=n_UREw0qHso)
