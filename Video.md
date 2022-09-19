@@ -22,6 +22,16 @@ However you determine your pixel clock, make sure:
 
 Note that smaller resolutions (in my case 128x64) may produce some unusual scaling results that drop pixels to provide a nice scaling. If this is not desirable, try integer scaling the video yourself and positioning it on the screen (see my [Arduboy port](https://github.com/agg23/analogue-arduboy/blob/master/src/fpga/core/rtl/video.sv)).
 
+### Pixel Clock Considerations
+
+* The video clock of the original hardware is not necessarily what you want for APF
+  * APF wants exactly one clock per pixel
+* Given you are likely not clocking your core off of the APF video clock, regardless of what clock you provide to APF, the `vsync` and `hsync` timing will remain constant
+  * Specifically, there is a fixed number of `hsync` for every frame (each `vsync`), this is the number of rows of lines, and is your vertical resolution that you should set in `video.json`
+* Therefore, your pixel clock should be chosen to provide exactly the right number of clocks per pixel in the horizontal, while providing ~60Hz per `vsync`
+
+## Generic Video Explanation
+
 ### Blanking
 
 APF does not require accurate blanking times, and in fact should be able to consume pixels immediately after `hsync` goes low. However, for clarity of how video works in general, CRT (and therefore standard video signal) blanking works as follows:
