@@ -58,11 +58,6 @@ Image from _Designing Video Game Hardware in Verilog_ by Hugg
 
 [See also](https://electronics.stackexchange.com/questions/201011/what-is-front-porch-and-back-porch-of-a-video-signal-in-crt-display)
 
-## MiSTer Porting
-
-MiSTer uses a configuration string to set up the core and handle custom configuration options that may be displayed to the user. This very confusing configuration is exposed to the core through the `status` register, which is referenced often.
-
-[MiSTer Config/Status Documentation](https://mister-devel.github.io/MkDocs_MiSTer/developer/conf_str/)
 
 ## Troubleshooting
 

@@ -1,0 +1,7 @@
+## MiSTer CONF_STR
+
+MiSTer uses a configuration string to set up the core and handle custom configuration options that may be displayed to the user. This very confusing configuration is exposed to the core through the `status` register, which is referenced often.
+
+Thanks to various devs complaining, I built a simple tool to help users interpret the config string. [You can try it here](https://agg23.github.io/mister-config/) (code at https://github.com/agg23/mister-config).
+
+[MiSTer Config/Status Documentation](https://mister-devel.github.io/MkDocs_MiSTer/developer/conf_str/)
