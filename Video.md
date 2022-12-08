@@ -7,8 +7,20 @@ The Pocket is very particular about how you provide video information. As such, 
 * `vsync` and `hsync` _must_ take exactly one cycle
 * `hsync` must come at least 3 cycles after `vsync`
 * `video_de` should be high only for the pixels you have specified in `video.json` (unless you're using `video_skip` as well). Any extra pixels may produce garbled video (though not always)
+* `vidout_rgb` should be set to 0 when `video_de` is not asserted. The 24-bit value preceeding the first clock in the frame with `video_de` asserted and the value following the last clock with `video_de` asserted are both used to configure the scaler. Not zeroing out `videout_rgb` can have unexpected results
 
 ![APF video waveform](https://images.analogue.co/01_timing_example.3829ad56fde1d909c65d5bfc4e830bcf.png?auto=format&w=1200&q=100&s=71fce9326262e08d1c90f952027294aa)
+
+## Pocket Video Specifications
+
+| Spec                  | Value                          |
+|-----------------------|--------------------------------|
+| Resolution            | 16 x 16 up to 800 x 720 pixels |
+| Refresh Rate          | 47 Hz up to ~62 Hz             |
+| Internal Color Format | 24-bit RGB888<sup>1</sup>      |
+| Pixel Clock           | 1MHz to ~50MHz                 |
+
+1: Neither the Pocket internal display nor the Dock displays full 24-bit color. The internal display outputs RGB565 color, and the Dock outputs 21-bit color
 
 ## Signal Generation
 
@@ -63,7 +75,7 @@ Image from _Designing Video Game Hardware in Verilog_ by Hugg
 
 Make sure you have first verified that you followed [Important Checks](#important-checks) above.
 
-* You do _not_ need accurate porch alignment. Once the requirements of `vsync` and `hsync` are met, you can throw pixels up whenever
+* You do _not_ need accurate porch alignment. Once the requirements of `vsync` and `hsync` are met, you can throw pixels up whenever. In fact, you don't need a porch at all, and can output pixels immediately after `hsync`
   * This doesn't mean you won't get "glitchy" video (pixels don't fit on the screen, pixels overrun the screen and cause the columns to be messed up, no video at all), but you will get a green Sync indicator with Statistics turned on in Tools
 * You do _not_ need accurate `video.json`. As above, this will just mean misaligned pixels
 * If you have the appropriate hardware, inspect the sync signals coming out of the core with [SignalTap](Quartus#SignalTap)
