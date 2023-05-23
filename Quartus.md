@@ -57,7 +57,7 @@ If your design doesn't pass timing, you can use Timing Analysis to show possible
 
 ### Clock doesn't pass timing
 
-TODO: It's currently unclear to me what causes this and what ill effects may occur. Make sure any clocks you have are present in the `core_constraints.sdc`, which Quartus uses to properly manage timing across your project.
+Make sure any clocks you have are present in the `core_constraints.sdc`, which Quartus uses to properly manage timing across your project. Clocks that represent the same clock domain must be within the same group, and asynchronous clocks must be in separate groups. See [Clocks](Clocks) for more information.
 
 ```
 set_clock_groups -asynchronous \

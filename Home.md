@@ -1,5 +1,7 @@
 This is a collection of information I've learned as a complete beginner to HDLs and FPGA development, specifically focused on developing and porting cores to the Analogue Pocket.
 
+If you're new here, see [Getting Started](Getting-Started)
+
 # Hardware
 
 ## FPGAs
