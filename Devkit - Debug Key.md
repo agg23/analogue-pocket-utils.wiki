@@ -33,3 +33,7 @@ The devkit "debug key" (the GB cartridge contained within the devkit) contains t
 ```
 
 See [`debug_key.v`](https://github.com/agg23/analogue-pocket-utils/blob/master/ip/debug_key.v) for a complete component using the debug key.
+
+![Debug Key](images/debug_key.png)
+
+Debug key pinout image contributed by [@RndMnkIII](https://github.com/RndMnkIII).
