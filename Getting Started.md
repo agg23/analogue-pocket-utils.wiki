@@ -7,4 +7,4 @@ Recommended order for viewing these pages:
 
 # Tutorials
 
-* https://github.com/DidierMalenfant/openFPGA-tutorials - DidierMalenfant has been building up a proper build system and examples as they work through building their own core
+* https://codeberg.org/DidierMalenfant/openFPGA-tutorials - DidierMalenfant has been building up a proper build system and examples as they work through building their own core
